@@ -1,0 +1,28 @@
+[project]
+name = "power-graph"
+version = "0.1.0"
+description = "Intelligence graph for tracking powerful people and their connections"
+authors = [
+    { name = "Paul Payne", email = "paul@payne.io" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic-settings>=2.0.0",
+    "neo4j>=5.26.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.2,<0.10.0"]
+build-backend = "uv_build"
+
+[project.scripts]
+power-graph = "power_graph.main:run"
